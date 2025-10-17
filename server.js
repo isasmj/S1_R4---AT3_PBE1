@@ -4,25 +4,16 @@ const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/alunos', (req, res) => {
+app.post('/soma', (req, res) => {
     try {
-        const { nome, notas } = req.body;
-        if (nome && notas) {
-            const soma = notas.reduce(function (acumulador, valorAtual) {
+        const { nums } = req.body;
+        const numsValidos = nums.every(nums => typeof nums === 'number');
+        if (numsValidos) {
+            const soma = nums.reduce(function (acumulador, valorAtual) {
                 return acumulador + valorAtual;
             }, 0);
 
-            const media = soma / notas.length
-            if (media > 6) {
-                resultado = "aprovado"
-            } else {
-                resultado = "Reprovado"
-            }
-
-              let MediaDuasCasas = media.toFixed(2);
-
-        res.status(201).json({ message: `Olá ${nome} sua media é ${MediaDuasCasas} e você foi ${resultado} ` })
-
+            res.status(201).json({ message: `O resultado da soma é de ${soma} ` })
         } else {
             res.send("Ocorreu um error, verifique se todos os compos tem dados e se eles estão corretos")
         }
