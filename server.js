@@ -7,13 +7,14 @@ app.use(express.json());
 app.post('/soma', (req, res) => {
     try {
         const { nums } = req.body;
-        const numsValidos = nums.every(nums => typeof nums === 'number');
-        if (numsValidos) {
-            const soma = nums.reduce(function (acumulador, valorAtual) {
+        let arraySemStrings = nums.filter(nums => typeof nums !== 'string');
+        if (arraySemStrings) {
+            const soma = arraySemStrings.reduce(function (acumulador, valorAtual) {
                 return acumulador + valorAtual;
             }, 0);
 
-            res.status(201).json({ message: `O resultado da soma é de ${soma} ` })
+            res.status(201).json({ message: `O resultado da soma é ${soma} ` })
+
         } else {
             res.send("Ocorreu um error, verifique se todos os compos tem dados e se eles estão corretos")
         }
